@@ -20,8 +20,13 @@ func _ready() -> void:
 	_build_player()
 	_build_stations()
 	_build_hud()
+	_restore_saved_game()
 	_refresh_hud()
-	_show_message("Welcome to DESLIVE. Your future starts today.")
+	if stats.get("_restored", false):
+		stats.erase("_restored")
+		_show_message("Welcome back. Your progress has been restored.")
+	else:
+		_show_message("Welcome to DESLIVE. Your future starts today.")
 
 func _notification(what: int) -> void:
 	# Mobile operating systems may suspend the app without a normal quit event.
@@ -295,6 +300,11 @@ func _update_daily_objective(activity_id: String) -> bool:
 func _refresh_hud() -> void:
 	if stats_label:
 		stats_label.text = "DAY %d    ¢ %d    LEVEL %d\nENERGY %d%%    HEALTH %d%%\nKNOWLEDGE %d    REPUTATION %d    XP %d" % [stats.day, stats.money, stats.get("level", 1), stats.energy, stats.health, stats.knowledge, stats.reputation, stats.get("xp", 0)]
+	if quest_label:
+		var work_mark := "✓" if stats.get("daily_work_done", false) else "○"
+		var study_mark := "✓" if stats.get("daily_study_done", false) else "○"
+		var goal_status := "COMPLETE" if stats.get("daily_objective_claimed", false) else "IN PROGRESS"
+		quest_label.text = "DAILY GOAL — %s\\nWork %s   Study %s   •   Reward: +100 credits / +30 XP" % [goal_status, work_mark, study_mark]
 
 func _show_message(message: String) -> void:
 	if message_label:
@@ -303,6 +313,15 @@ func _show_message(message: String) -> void:
 func _save() -> void:
 	var success: bool = SaveManager.save_game(stats, player.global_position)
 	_show_message("Progress saved." if success else "Could not save progress.")
+
+func _restore_saved_game() -> void:
+	var payload: Dictionary = SaveManager.load_game()
+	if payload.is_empty():
+		return
+	stats = payload.get("stats", stats)
+	var position_data: Array = payload.get("position", [0, 0.2, 5])
+	player.global_position = Vector3(position_data[0], position_data[1], position_data[2])
+	stats["_restored"] = true
 
 func _load() -> void:
 	var payload: Dictionary = SaveManager.load_game()
