@@ -26,6 +26,15 @@ func _initialize() -> void:
 	invalid_stats.energy = 101
 	assert(not SaveManager.save_game(invalid_stats, Vector3.ZERO), "Energy above 100 must be rejected.")
 	assert(not SaveManager.save_game(initial_stats, Vector3(20000.0, 0.0, 0.0)), "Out-of-world positions must be rejected.")
+	var negative_money: Dictionary = initial_stats.duplicate(true)
+	negative_money.money = -1
+	assert(not SaveManager.save_game(negative_money, Vector3.ZERO), "Negative money must be rejected.")
+	var invalid_health: Dictionary = initial_stats.duplicate(true)
+	invalid_health.health = 101
+	assert(not SaveManager.save_game(invalid_health, Vector3.ZERO), "Health above 100 must be rejected.")
+	var missing_required_stat: Dictionary = initial_stats.duplicate(true)
+	missing_required_stat.erase("day")
+	assert(not SaveManager.save_game(missing_required_stat, Vector3.ZERO), "Saves missing required stats must be rejected.")
 	var invalid_objective: Dictionary = initial_stats.duplicate(true)
 	invalid_objective["daily_work_done"] = "yes"
 	assert(not SaveManager.save_game(invalid_objective, Vector3.ZERO), "Malformed objective flags must be rejected.")
