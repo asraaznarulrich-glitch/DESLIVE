@@ -6,6 +6,7 @@ class_name DeslivePlayer
 @export var acceleration := 18.0
 @export var gravity := 22.0
 var can_move := true
+var sprint_available := true
 var camera: Camera3D
 
 func _ready() -> void:
@@ -50,7 +51,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := Vector3(input.x, 0, input.y).normalized()
-	var speed := run_speed if Input.is_action_pressed("run") else walk_speed
+	var speed := run_speed if Input.is_action_pressed("run") and sprint_available else walk_speed
 	var target := direction * speed
 	velocity.x = move_toward(velocity.x, target.x, acceleration * delta)
 	velocity.z = move_toward(velocity.z, target.z, acceleration * delta)
