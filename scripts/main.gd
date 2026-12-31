@@ -14,6 +14,7 @@ var prompt_label: Label
 var message_label: Label
 var quest_label: Label
 var nearest_station: ActivityStation
+var has_restored_save := false
 
 func _ready() -> void:
 	_build_environment()
@@ -22,8 +23,7 @@ func _ready() -> void:
 	_build_hud()
 	_restore_saved_game()
 	_refresh_hud()
-	if stats.get("_restored", false):
-		stats.erase("_restored")
+	if has_restored_save:
 		_show_message("Welcome back. Your progress has been restored.")
 	else:
 		_show_message("Welcome to DESLIVE. Your future starts today.")
@@ -321,7 +321,7 @@ func _restore_saved_game() -> void:
 	stats = payload.get("stats", stats)
 	var position_data: Array = payload.get("position", [0, 0.2, 5])
 	player.global_position = Vector3(position_data[0], position_data[1], position_data[2])
-	stats["_restored"] = true
+	has_restored_save = true
 
 func _load() -> void:
 	var payload: Dictionary = SaveManager.load_game()
