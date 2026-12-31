@@ -42,6 +42,9 @@ static func load_game() -> Dictionary:
 	# Older saves predate player progression; give them safe defaults.
 	normalized_stats["xp"] = int(normalized_stats.get("xp", 0))
 	normalized_stats["level"] = int(normalized_stats.get("level", 1))
+	normalized_stats["daily_work_done"] = bool(normalized_stats.get("daily_work_done", false))
+	normalized_stats["daily_study_done"] = bool(normalized_stats.get("daily_study_done", false))
+	normalized_stats["daily_objective_claimed"] = bool(normalized_stats.get("daily_objective_claimed", false))
 	var result: Dictionary = parsed.duplicate(true)
 	result["stats"] = normalized_stats
 	return result
@@ -68,6 +71,9 @@ static func _valid_stats(stats: Dictionary) -> bool:
 		return false
 	if stats.has("level") and (not _is_finite_number(stats.level) or float(stats.level) < 1.0):
 		return false
+	for flag in ["daily_work_done", "daily_study_done", "daily_objective_claimed"]:
+		if stats.has(flag) and not (stats[flag] is bool):
+			return false
 	return true
 
 static func _is_finite_number(value: Variant) -> bool:
