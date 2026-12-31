@@ -17,6 +17,9 @@
 - [ ] Resting advances the day and resets the daily objective progress.
 - [ ] Level and XP survive save/load; invalid progression values are rejected.
 - [ ] Save and load restore stats and player position.
+- [ ] A previous valid save is restored automatically on the next app launch.
+- [ ] App pause/close triggers a save without requiring the player to press F5.
+- [ ] Daily objective HUD visibly reflects work/study progress and the one-time reward state.
 - [ ] Automated regression test rejects invalid stats and out-of-world positions without overwriting a valid save.
 - [ ] Keyboard controls work; touch controls are available on mobile.
 - [ ] Performance and input are verified on representative Android/iOS devices.
