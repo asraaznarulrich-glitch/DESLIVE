@@ -18,11 +18,15 @@ func _initialize() -> void:
 	assert(not restored.is_empty(), "Saved state should load.")
 	assert(restored.stats.level == 2 and restored.stats.xp == 45, "Progression must survive save/load.")
 	assert(restored.stats.money == 120, "Core stats must survive save/load.")
+	assert(restored.stats.daily_work_done == false, "Legacy saves must receive daily objective defaults.")
 
 	var invalid_stats: Dictionary = initial_stats.duplicate(true)
 	invalid_stats.energy = 101
 	assert(not SaveManager.save_game(invalid_stats, Vector3.ZERO), "Energy above 100 must be rejected.")
 	assert(not SaveManager.save_game(initial_stats, Vector3(20000.0, 0.0, 0.0)), "Out-of-world positions must be rejected.")
+	var invalid_objective: Dictionary = initial_stats.duplicate(true)
+	invalid_objective["daily_work_done"] = "yes"
+	assert(not SaveManager.save_game(invalid_objective, Vector3.ZERO), "Malformed objective flags must be rejected.")
 	var still_valid: Dictionary = SaveManager.load_game()
 	assert(still_valid.stats.level == 2, "Rejected saves must not overwrite the last valid save.")
 
