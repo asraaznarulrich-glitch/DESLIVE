@@ -3,6 +3,7 @@ extends Node3D
 const PlayerScript = preload("res://scripts/player.gd")
 const StationScript = preload("res://scripts/activity_station.gd")
 const SaveManager = preload("res://scripts/save_manager.gd")
+const DailyObjective = preload("res://scripts/daily_objective.gd")
 
 var player: CharacterBody3D
 var stats := {"money": 120, "energy": 85, "health": 100, "knowledge": 12, "reputation": 0, "day": 1, "xp": 0, "level": 1, "daily_work_done": false, "daily_study_done": false}
@@ -127,9 +128,7 @@ func _use_nearest_station() -> void:
 	if result.get("ok", false):
 		stats = result.stats
 		if int(stats.day) != previous_day:
-			stats.daily_work_done = false
-			stats.daily_study_done = false
-			stats.daily_objective_claimed = false
+			stats = DailyObjective.reset_for_new_day(stats)
 		else:
 			objective_completed = _update_daily_objective(nearest_station.activity_id)
 		_grant_progress(nearest_station.activity_id)
@@ -281,16 +280,11 @@ func _grant_xp(amount: int) -> void:
 		_show_message("LEVEL UP! You reached level %d." % stats.level)
 
 func _update_daily_objective(activity_id: String) -> bool:
-	if activity_id == "work":
-		stats.daily_work_done = true
-	elif activity_id == "study":
-		stats.daily_study_done = true
-	if stats.daily_work_done and stats.daily_study_done and not stats.get("daily_objective_claimed", false):
-		stats.daily_objective_claimed = true
-		stats.money += 100
+	var result: Dictionary = DailyObjective.apply_activity(stats, activity_id)
+	stats = result.stats
+	if result.completed:
 		_grant_xp(30)
-		return true
-	return false
+	return result.completed
 
 func _refresh_hud() -> void:
 	if stats_label:
