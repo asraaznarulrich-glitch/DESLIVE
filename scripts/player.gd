@@ -50,7 +50,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := Vector3(input.x, 0, input.y).normalized()
-	var speed := run_speed if Input.is_action_pressed("ui_accept") or Input.is_key_pressed(KEY_SHIFT) else walk_speed
+	var speed := run_speed if Input.is_key_pressed(KEY_SHIFT) else walk_speed
 	var target := direction * speed
 	velocity.x = move_toward(velocity.x, target.x, acceleration * delta)
 	velocity.z = move_toward(velocity.z, target.z, acceleration * delta)
