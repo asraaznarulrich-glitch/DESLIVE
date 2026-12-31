@@ -14,7 +14,7 @@ DESLIVE is a cross-platform life-simulation game prototype built with Godot 4 an
 
 ## Controls
 - **WASD / ZQSD / Arrow keys:** move
-- **Shift:** run
+- **Shift:** run (or hold the on-screen RUN button on mobile)
 - **E:** interact with the nearest activity
 - **F5:** save
 - **F9:** load
