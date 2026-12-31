@@ -11,6 +11,8 @@
 - [ ] HUD reflects every stat change.
 - [ ] Successful work, study, rest and market activities grant the documented XP.
 - [ ] XP advances the player level at the required threshold and updates the HUD.
+- [ ] Completing work and study in the same day grants the daily objective reward once.
+- [ ] Resting advances the day and resets the daily objective progress.
 - [ ] Level and XP survive save/load; invalid progression values are rejected.
 - [ ] Save and load restore stats and player position.
 - [ ] Automated regression test rejects invalid stats and out-of-world positions without overwriting a valid save.
