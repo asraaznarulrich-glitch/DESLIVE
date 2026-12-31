@@ -53,11 +53,31 @@ func _initialize() -> void:
 	assert(not blocked_work.ok, "Work must be blocked when energy is insufficient.")
 	work_station.free()
 
+	var study_station = StationScript.new()
+	study_station.activity_id = "study"
+	var study_result: Dictionary = study_station.interact(initial_stats)
+	assert(study_result.ok and study_result.stats.knowledge == 20, "Study should award 8 knowledge.")
+	assert(study_result.stats.energy == 75, "Study should consume 10 energy.")
+	study_station.free()
+
+	var market_station = StationScript.new()
+	market_station.activity_id = "market"
+	var market_stats: Dictionary = initial_stats.duplicate(true)
+	market_stats.health = 70
+	market_stats.energy = 50
+	var market_result: Dictionary = market_station.interact(market_stats)
+	assert(market_result.ok and market_result.stats.money == 95, "Market should charge 25 credits.")
+	assert(market_result.stats.health == 88 and market_result.stats.energy == 60, "Market supplies should restore health and energy.")
+	var poor_market_result: Dictionary = market_station.interact({"money": 10, "energy": 50, "health": 50})
+	assert(not poor_market_result.ok, "Market purchases must be blocked without enough credits.")
+	market_station.free()
+
 	var rest_station = StationScript.new()
 	rest_station.activity_id = "rest"
 	var rest_result: Dictionary = rest_station.interact(initial_stats)
 	assert(rest_result.ok and rest_result.stats.day == 2, "Rest should advance the day.")
 	assert(rest_result.stats.energy == 100, "Rest should restore energy up to its cap.")
+	assert(rest_result.stats.health == 100, "Rest should restore health up to its cap.")
 	rest_station.free()
 
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://deslive_save.json"))
