@@ -30,3 +30,10 @@ A compact neighbourhood with four repeatable activity loops:
 
 ## Post-MVP
 Character customization, homes, vehicles, deeper careers, relationships, city districts, narrative events, cloud synchronization, online features and additional languages.
+
+
+## Player progression loop
+- Every successful activity grants experience (work 25, study 20, rest 5, market 2).
+- The player starts at level 1 and needs 100 XP multiplied by the current level to advance.
+- Level and remaining XP are displayed in the HUD and stored with the local save.
+- Progression is earned through play; paid purchases must never grant exclusive power or bypass core progression.
