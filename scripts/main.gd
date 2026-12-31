@@ -6,12 +6,12 @@ const SaveManager = preload("res://scripts/save_manager.gd")
 
 var player: CharacterBody3D
 var stats := {"money": 120, "energy": 85, "health": 100, "knowledge": 12, "reputation": 0, "day": 1}
-var stations: Array[Node3D] = []
+var stations: Array[ActivityStation] = []
 var hud: CanvasLayer
 var stats_label: Label
 var prompt_label: Label
 var message_label: Label
-var nearest_station: Node3D
+var nearest_station: ActivityStation
 
 func _ready() -> void:
 	_build_environment()
@@ -94,10 +94,10 @@ func _add_station(id: String, title: String, detail: String, label: String, pos:
 	marker.modulate = Color(0.94, 0.96, 0.98)
 	station.add_child(marker)
 
-func _find_nearest_station() -> Node3D:
-	var best: Node3D
+func _find_nearest_station() -> ActivityStation:
+	var best: ActivityStation
 	var best_distance := 3.8
-	for station in stations:
+	for station: ActivityStation in stations:
 		var distance := player.global_position.distance_to(station.global_position)
 		if distance < best_distance:
 			best_distance = distance
