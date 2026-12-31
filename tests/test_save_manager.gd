@@ -2,6 +2,7 @@ extends SceneTree
 
 const SaveManager = preload("res://scripts/save_manager.gd")
 const StationScript = preload("res://scripts/activity_station.gd")
+const DailyObjective = preload("res://scripts/daily_objective.gd")
 
 func _initialize() -> void:
 	var initial_stats := {
@@ -30,6 +31,16 @@ func _initialize() -> void:
 	assert(not SaveManager.save_game(invalid_objective, Vector3.ZERO), "Malformed objective flags must be rejected.")
 	var still_valid: Dictionary = SaveManager.load_game()
 	assert(still_valid.stats.level == 2, "Rejected saves must not overwrite the last valid save.")
+
+	var objective_stats: Dictionary = initial_stats.duplicate(true)
+	var first_goal_step: Dictionary = DailyObjective.apply_activity(objective_stats, "work")
+	assert(not first_goal_step.completed and first_goal_step.stats.daily_work_done, "Work should mark the first daily objective step.")
+	var second_goal_step: Dictionary = DailyObjective.apply_activity(first_goal_step.stats, "study")
+	assert(second_goal_step.completed and second_goal_step.stats.money == 220, "Completing work and study should grant 100 bonus credits once.")
+	var repeated_goal_step: Dictionary = DailyObjective.apply_activity(second_goal_step.stats, "study")
+	assert(not repeated_goal_step.completed and repeated_goal_step.stats.money == 220, "The daily reward must not be claimable twice.")
+	var next_day_stats: Dictionary = DailyObjective.reset_for_new_day(second_goal_step.stats)
+	assert(not next_day_stats.daily_work_done and not next_day_stats.daily_study_done and not next_day_stats.daily_objective_claimed, "Rest/new day should reset daily objective flags.")
 
 	var work_station = StationScript.new()
 	work_station.activity_id = "work"
