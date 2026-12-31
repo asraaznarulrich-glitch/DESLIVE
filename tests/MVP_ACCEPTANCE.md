@@ -13,5 +13,6 @@
 - [ ] XP advances the player level at the required threshold and updates the HUD.
 - [ ] Level and XP survive save/load; invalid progression values are rejected.
 - [ ] Save and load restore stats and player position.
+- [ ] Automated regression test rejects invalid stats and out-of-world positions without overwriting a valid save.
 - [ ] Keyboard controls work; touch controls are available on mobile.
 - [ ] Performance and input are verified on representative Android/iOS devices.
