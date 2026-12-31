@@ -22,7 +22,12 @@ func _ready() -> void:
 	_refresh_hud()
 	_show_message("Welcome to DESLIVE. Your future starts today.")
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	var movement_input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	if Input.is_action_pressed("run") and movement_input.length() > 0.1 and stats.energy > 0:
+		stats.energy = maxf(0.0, float(stats.energy) - 5.0 * delta)
+		_refresh_hud()
+	player.sprint_available = stats.energy > 0.0
 	nearest_station = _find_nearest_station()
 	if nearest_station:
 		prompt_label.text = "E  •  " + nearest_station.title + " — " + nearest_station.description
