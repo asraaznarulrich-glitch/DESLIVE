@@ -11,8 +11,8 @@ DESLIVE is a cross-platform life-simulation game prototype built with Godot 4 an
 - Manage energy, health, knowledge, money and day progression.
 - Earn experience and level up through successful activities.
 - Complete a daily work-and-study goal for a bonus of 100 credits and 30 XP.
-- Save and load progress locally.
-- Responsive HUD with keyboard and touch-friendly controls.
+- Save and load progress locally, with automatic save when the app is paused or closed.
+- HUD shows daily-goal progress and touch-friendly controls for movement, sprinting and interaction.
 
 ## Controls
 - **WASD / ZQSD / Arrow keys:** move
@@ -30,7 +30,7 @@ DESLIVE is a cross-platform life-simulation game prototype built with Godot 4 an
 - `scenes/`: game scenes
 - `scripts/`: gameplay, player, daily objectives, save system and UI logic
 - `docs/`: design and technical notes
-- `tests/`: automated regression tests and manual MVP acceptance checklist
+- `tests/`: automated regression tests for saves, daily goals and all four activity loops, plus a manual MVP acceptance checklist
 
 ## Current scope
 This is a playable vertical-slice foundation, not a finished commercial game. Online multiplayer, cloud saves, full character creator, production art/audio, localization QA, store packaging and device certification are future milestones.
