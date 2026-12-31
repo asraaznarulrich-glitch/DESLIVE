@@ -23,6 +23,12 @@ func _ready() -> void:
 	_refresh_hud()
 	_show_message("Welcome to DESLIVE. Your future starts today.")
 
+func _notification(what: int) -> void:
+	# Mobile operating systems may suspend the app without a normal quit event.
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if is_instance_valid(player):
+			SaveManager.save_game(stats, player.global_position)
+
 func _process(delta: float) -> void:
 	var movement_input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	if Input.is_action_pressed("run") and movement_input.length() > 0.1 and stats.energy > 0:
