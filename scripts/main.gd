@@ -214,9 +214,10 @@ func _build_hud() -> void:
 	var run_button := Button.new()
 	run_button.text = "RUN"
 	run_button.custom_minimum_size = Vector2(96, 42)
-	run_button.position = Vector2(20, -220)
 	run_button.anchor_top = 1.0
 	run_button.anchor_bottom = 1.0
+	run_button.offset_left = 20
+	run_button.offset_right = 116
 	run_button.offset_top = -220
 	run_button.offset_bottom = -178
 	run_button.button_down.connect(func(): Input.action_press("run"))
