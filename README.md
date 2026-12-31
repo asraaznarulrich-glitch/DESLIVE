@@ -22,7 +22,7 @@ DESLIVE is a cross-platform life-simulation game prototype built with Godot 4 an
 ## Run
 1. Install Godot 4.3 or newer.
 2. Import this repository's `project.godot`.
-3. Press F6/F5 or run the project.
+3. Open the project in Godot and press **F6** to run the current scene or **F5** to run the project.
 
 ## Project structure
 - `scenes/`: game scenes
