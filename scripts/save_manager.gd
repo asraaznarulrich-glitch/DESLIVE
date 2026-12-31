@@ -33,6 +33,11 @@ static func load_game() -> Dictionary:
 	for coordinate in saved_position:
 		if not (coordinate is int or coordinate is float):
 			return {}
+	for optional_key in ["xp", "level"]:
+		if saved_stats.has(optional_key) and not (saved_stats[optional_key] is int or saved_stats[optional_key] is float):
+			return {}
+	if int(saved_stats.get("xp", 0)) < 0 or int(saved_stats.get("level", 1)) < 1:
+		return {}
 	for required_key in ["money", "energy", "health", "knowledge", "reputation", "day"]:
 		if not saved_stats.has(required_key) or not (saved_stats[required_key] is int or saved_stats[required_key] is float):
 			return {}
