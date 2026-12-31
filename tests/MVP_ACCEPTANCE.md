@@ -2,6 +2,7 @@
 
 - [ ] Project imports and launches in Godot 4.3+ without script errors.
 - [ ] Player moves in four directions and collides with the ground.
+- [ ] Sprinting consumes energy and falls back to walking when energy is depleted.
 - [ ] Camera follows the player and keeps the character visible.
 - [ ] Four activity stations are visible and interactable within range.
 - [ ] Work consumes energy and awards credits/reputation.
