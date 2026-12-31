@@ -5,7 +5,7 @@ const StationScript = preload("res://scripts/activity_station.gd")
 const SaveManager = preload("res://scripts/save_manager.gd")
 
 var player: CharacterBody3D
-var stats := {"money": 120, "energy": 85, "health": 100, "knowledge": 12, "reputation": 0, "day": 1}
+var stats := {"money": 120, "energy": 85, "health": 100, "knowledge": 12, "reputation": 0, "day": 1, "xp": 0, "level": 1}
 var stations: Array[ActivityStation] = []
 var hud: CanvasLayer
 var stats_label: Label
@@ -111,6 +111,7 @@ func _use_nearest_station() -> void:
 	var result: Dictionary = nearest_station.interact(stats)
 	if result.get("ok", false):
 		stats = result.stats
+		_grant_progress(nearest_station.activity_id)
 		_refresh_hud()
 	_show_message(result.get("message", "Activity unavailable."))
 
@@ -237,9 +238,18 @@ func _add_touch_button(parent: GridContainer, label_text: String, action: String
 	button.button_up.connect(func(): Input.action_release(action))
 	parent.add_child(button)
 
+func _grant_progress(activity_id: String) -> void:
+	var rewards := {"work": 25, "study": 20, "rest": 5, "market": 2}
+	stats.xp = int(stats.get("xp", 0)) + int(rewards.get(activity_id, 0))
+	var required_xp := int(stats.get("level", 1)) * 100
+	if stats.xp >= required_xp:
+		stats.xp -= required_xp
+		stats.level = int(stats.get("level", 1)) + 1
+		_show_message("LEVEL UP! You reached level %d." % stats.level)
+
 func _refresh_hud() -> void:
 	if stats_label:
-		stats_label.text = "DAY %d    ¢ %d\nENERGY %d%%    HEALTH %d%%\nKNOWLEDGE %d    REPUTATION %d" % [stats.day, stats.money, stats.energy, stats.health, stats.knowledge, stats.reputation]
+		stats_label.text = "DAY %d    ¢ %d    LEVEL %d\nENERGY %d%%    HEALTH %d%%\nKNOWLEDGE %d    REPUTATION %d    XP %d" % [stats.day, stats.money, stats.get("level", 1), stats.energy, stats.health, stats.knowledge, stats.reputation, stats.get("xp", 0)]
 
 func _show_message(message: String) -> void:
 	if message_label:
