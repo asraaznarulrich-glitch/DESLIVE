@@ -1,0 +1,14 @@
+# DESLIVE MVP Acceptance Checklist
+
+- [ ] Project imports and launches in Godot 4.3+ without script errors.
+- [ ] Player moves in four directions and collides with the ground.
+- [ ] Camera follows the player and keeps the character visible.
+- [ ] Four activity stations are visible and interactable within range.
+- [ ] Work consumes energy and awards credits/reputation.
+- [ ] Study consumes energy and awards knowledge.
+- [ ] Rest restores energy/health and advances the day.
+- [ ] Market checks funds before purchase.
+- [ ] HUD reflects every stat change.
+- [ ] Save and load restore stats and player position.
+- [ ] Keyboard controls work; touch controls are available on mobile.
+- [ ] Performance and input are verified on representative Android/iOS devices.
