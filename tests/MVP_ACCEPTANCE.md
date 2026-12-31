@@ -9,6 +9,7 @@
 - [ ] Study consumes energy and awards knowledge.
 - [ ] Rest restores energy/health and advances the day.
 - [ ] Market checks funds before purchase.
+- [ ] Automated gameplay regression tests confirm work rewards/costs, insufficient-energy blocking and rest recovery/day progression.
 - [ ] HUD reflects every stat change.
 - [ ] Successful work, study, rest and market activities grant the documented XP.
 - [ ] XP advances the player level at the required threshold and updates the HUD.
