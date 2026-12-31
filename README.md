@@ -28,9 +28,9 @@ DESLIVE is a cross-platform life-simulation game prototype built with Godot 4 an
 
 ## Project structure
 - `scenes/`: game scenes
-- `scripts/`: gameplay, player, world and UI logic
+- `scripts/`: gameplay, player, daily objectives, save system and UI logic
 - `docs/`: design and technical notes
-- `tests/`: manual MVP acceptance checklist
+- `tests/`: automated regression tests and manual MVP acceptance checklist
 
 ## Current scope
 This is a playable vertical-slice foundation, not a finished commercial game. Online multiplayer, cloud saves, full character creator, production art/audio, localization QA, store packaging and device certification are future milestones.
