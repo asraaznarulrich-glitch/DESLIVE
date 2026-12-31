@@ -136,7 +136,7 @@ func _build_hud() -> void:
 
 	var top := PanelContainer.new()
 	top.position = Vector2(20, 18)
-	top.custom_minimum_size = Vector2(360, 116)
+	top.custom_minimum_size = Vector2(420, 150)
 	root.add_child(top)
 	var top_box := VBoxContainer.new()
 	top.add_child(top_box)
