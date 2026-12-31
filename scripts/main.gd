@@ -25,8 +25,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var movement_input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	if Input.is_action_pressed("run") and movement_input.length() > 0.1 and stats.energy > 0:
+		var displayed_energy := int(stats.energy)
 		stats.energy = maxf(0.0, float(stats.energy) - 5.0 * delta)
-		_refresh_hud()
+		if int(stats.energy) != displayed_energy:
+			_refresh_hud()
 	player.sprint_available = stats.energy > 0.0
 	nearest_station = _find_nearest_station()
 	if nearest_station:
