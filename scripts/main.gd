@@ -110,6 +110,7 @@ func _use_nearest_station() -> void:
 		_show_message("Move closer to a location to interact.")
 		return
 	var previous_day := int(stats.day)
+	var objective_completed := false
 	var result: Dictionary = nearest_station.interact(stats)
 	if result.get("ok", false):
 		stats = result.stats
@@ -118,10 +119,13 @@ func _use_nearest_station() -> void:
 			stats.daily_study_done = false
 			stats.daily_objective_claimed = false
 		else:
-			_update_daily_objective(nearest_station.activity_id)
+			objective_completed = _update_daily_objective(nearest_station.activity_id)
 		_grant_progress(nearest_station.activity_id)
 		_refresh_hud()
-	_show_message(result.get("message", "Activity unavailable."))
+	if objective_completed:
+		_show_message("DAILY GOAL COMPLETE! +100 credits and +30 XP.")
+	else:
+		_show_message(result.get("message", "Activity unavailable."))
 
 func _build_hud() -> void:
 	hud = CanvasLayer.new()
@@ -264,7 +268,7 @@ func _grant_xp(amount: int) -> void:
 	if leveled_up:
 		_show_message("LEVEL UP! You reached level %d." % stats.level)
 
-func _update_daily_objective(activity_id: String) -> void:
+func _update_daily_objective(activity_id: String) -> bool:
 	if activity_id == "work":
 		stats.daily_work_done = true
 	elif activity_id == "study":
@@ -273,7 +277,8 @@ func _update_daily_objective(activity_id: String) -> void:
 		stats.daily_objective_claimed = true
 		stats.money += 100
 		_grant_xp(30)
-		_show_message("DAILY GOAL COMPLETE! +100 credits and +30 XP.")
+		return true
+	return false
 
 func _refresh_hud() -> void:
 	if stats_label:
