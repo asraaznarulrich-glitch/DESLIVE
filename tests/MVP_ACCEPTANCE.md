@@ -9,6 +9,9 @@
 - [ ] Rest restores energy/health and advances the day.
 - [ ] Market checks funds before purchase.
 - [ ] HUD reflects every stat change.
+- [ ] Successful work, study, rest and market activities grant the documented XP.
+- [ ] XP advances the player level at the required threshold and updates the HUD.
+- [ ] Level and XP survive save/load; invalid progression values are rejected.
 - [ ] Save and load restore stats and player position.
 - [ ] Keyboard controls work; touch controls are available on mobile.
 - [ ] Performance and input are verified on representative Android/iOS devices.
