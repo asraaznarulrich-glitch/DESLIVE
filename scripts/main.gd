@@ -5,12 +5,13 @@ const StationScript = preload("res://scripts/activity_station.gd")
 const SaveManager = preload("res://scripts/save_manager.gd")
 
 var player: CharacterBody3D
-var stats := {"money": 120, "energy": 85, "health": 100, "knowledge": 12, "reputation": 0, "day": 1, "xp": 0, "level": 1}
+var stats := {"money": 120, "energy": 85, "health": 100, "knowledge": 12, "reputation": 0, "day": 1, "xp": 0, "level": 1, "daily_work_done": false, "daily_study_done": false}
 var stations: Array[ActivityStation] = []
 var hud: CanvasLayer
 var stats_label: Label
 var prompt_label: Label
 var message_label: Label
+var quest_label: Label
 var nearest_station: ActivityStation
 
 func _ready() -> void:
@@ -108,9 +109,16 @@ func _use_nearest_station() -> void:
 	if nearest_station == null:
 		_show_message("Move closer to a location to interact.")
 		return
+	var previous_day := int(stats.day)
 	var result: Dictionary = nearest_station.interact(stats)
 	if result.get("ok", false):
 		stats = result.stats
+		if int(stats.day) != previous_day:
+			stats.daily_work_done = false
+			stats.daily_study_done = false
+			stats.daily_objective_claimed = false
+		else:
+			_update_daily_objective(nearest_station.activity_id)
 		_grant_progress(nearest_station.activity_id)
 		_refresh_hud()
 	_show_message(result.get("message", "Activity unavailable."))
@@ -136,6 +144,10 @@ func _build_hud() -> void:
 	stats_label = Label.new()
 	stats_label.add_theme_font_size_override("font_size", 15)
 	top_box.add_child(stats_label)
+	quest_label = Label.new()
+	quest_label.add_theme_font_size_override("font_size", 13)
+	quest_label.add_theme_color_override("font_color", Color(0.98, 0.82, 0.42))
+	top_box.add_child(quest_label)
 
 	var prompt_panel := PanelContainer.new()
 	prompt_panel.anchor_left = 0.5
@@ -240,12 +252,28 @@ func _add_touch_button(parent: GridContainer, label_text: String, action: String
 
 func _grant_progress(activity_id: String) -> void:
 	var rewards := {"work": 25, "study": 20, "rest": 5, "market": 2}
-	stats.xp = int(stats.get("xp", 0)) + int(rewards.get(activity_id, 0))
-	var required_xp := int(stats.get("level", 1)) * 100
-	if stats.xp >= required_xp:
-		stats.xp -= required_xp
-		stats.level = int(stats.get("level", 1)) + 1
+	_grant_xp(int(rewards.get(activity_id, 0)))
+
+func _grant_xp(amount: int) -> void:
+	stats.xp = int(stats.get("xp", 0)) + amount
+	var leveled_up := false
+	while stats.xp >= int(stats.get("level", 1)) * 100:
+		stats.xp -= int(stats.level) * 100
+		stats.level = int(stats.level) + 1
+		leveled_up = true
+	if leveled_up:
 		_show_message("LEVEL UP! You reached level %d." % stats.level)
+
+func _update_daily_objective(activity_id: String) -> void:
+	if activity_id == "work":
+		stats.daily_work_done = true
+	elif activity_id == "study":
+		stats.daily_study_done = true
+	if stats.daily_work_done and stats.daily_study_done and not stats.get("daily_objective_claimed", false):
+		stats.daily_objective_claimed = true
+		stats.money += 100
+		_grant_xp(30)
+		_show_message("DAILY GOAL COMPLETE! +100 credits and +30 XP.")
 
 func _refresh_hud() -> void:
 	if stats_label:
