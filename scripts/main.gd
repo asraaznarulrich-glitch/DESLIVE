@@ -64,6 +64,11 @@ func _build_environment() -> void:
 	_add_box("Ground", Vector3(0, -0.35, 0), Vector3(48, 0.6, 48), Color(0.19, 0.27, 0.25), true)
 	_add_box("Main road", Vector3(0, -0.02, 0), Vector3(8, 0.08, 42), Color(0.12, 0.15, 0.18), false)
 	_add_box("Cross street", Vector3(0, 0.0, -8), Vector3(42, 0.08, 5), Color(0.12, 0.15, 0.18), false)
+	# Invisible perimeter walls keep the player inside the playable neighbourhood.
+	_add_box("Boundary_North", Vector3(0, 2, -24), Vector3(50, 4, 1), Color(0.16, 0.22, 0.24), true)
+	_add_box("Boundary_South", Vector3(0, 2, 24), Vector3(50, 4, 1), Color(0.16, 0.22, 0.24), true)
+	_add_box("Boundary_West", Vector3(-24, 2, 0), Vector3(1, 4, 50), Color(0.16, 0.22, 0.24), true)
+	_add_box("Boundary_East", Vector3(24, 2, 0), Vector3(1, 4, 50), Color(0.16, 0.22, 0.24), true)
 	for i in range(6):
 		var x := -18.0 + float(i) * 7.2
 		_add_box("Building_%d" % i, Vector3(x, 2.2 + float(i % 3) * 0.65, -15), Vector3(4.8, 4.4 + float(i % 3) * 1.3, 5.5), [Color(0.28,0.36,0.43), Color(0.36,0.34,0.31), Color(0.22,0.34,0.36)][i % 3], false)
