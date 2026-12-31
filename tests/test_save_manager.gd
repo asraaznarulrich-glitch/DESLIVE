@@ -1,6 +1,7 @@
 extends SceneTree
 
 const SaveManager = preload("res://scripts/save_manager.gd")
+const StationScript = preload("res://scripts/activity_station.gd")
 
 func _initialize() -> void:
 	var initial_stats := {
@@ -30,6 +31,24 @@ func _initialize() -> void:
 	var still_valid: Dictionary = SaveManager.load_game()
 	assert(still_valid.stats.level == 2, "Rejected saves must not overwrite the last valid save.")
 
+	var work_station = StationScript.new()
+	work_station.activity_id = "work"
+	var work_result: Dictionary = work_station.interact(initial_stats)
+	assert(work_result.ok and work_result.stats.money == 200, "Work should award 80 credits.")
+	assert(work_result.stats.energy == 70, "Work should consume 15 energy.")
+	var exhausted_stats: Dictionary = initial_stats.duplicate(true)
+	exhausted_stats.energy = 10
+	var blocked_work: Dictionary = work_station.interact(exhausted_stats)
+	assert(not blocked_work.ok, "Work must be blocked when energy is insufficient.")
+	work_station.free()
+
+	var rest_station = StationScript.new()
+	rest_station.activity_id = "rest"
+	var rest_result: Dictionary = rest_station.interact(initial_stats)
+	assert(rest_result.ok and rest_result.stats.day == 2, "Rest should advance the day.")
+	assert(rest_result.stats.energy == 100, "Rest should restore energy up to its cap.")
+	rest_station.free()
+
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://deslive_save.json"))
-	print("DESLIVE save-manager tests passed.")
+	print("DESLIVE save and gameplay regression tests passed.")
 	quit()
