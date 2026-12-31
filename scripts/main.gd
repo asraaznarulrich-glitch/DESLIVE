@@ -211,6 +211,18 @@ func _build_hud() -> void:
 	_add_touch_button(movement, "↓", "move_back")
 	_add_touch_button(movement, "→", "move_right")
 
+	var run_button := Button.new()
+	run_button.text = "RUN"
+	run_button.custom_minimum_size = Vector2(96, 42)
+	run_button.position = Vector2(20, -220)
+	run_button.anchor_top = 1.0
+	run_button.anchor_bottom = 1.0
+	run_button.offset_top = -220
+	run_button.offset_bottom = -178
+	run_button.button_down.connect(func(): Input.action_press("run"))
+	run_button.button_up.connect(func(): Input.action_release("run"))
+	root.add_child(run_button)
+
 func _add_touch_spacer(parent: GridContainer) -> void:
 	var spacer := Control.new()
 	spacer.custom_minimum_size = Vector2(46, 44)
