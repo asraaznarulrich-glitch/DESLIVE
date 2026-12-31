@@ -1,0 +1,40 @@
+# DESLIVE
+
+**Your life. Your choices. Your future.**
+
+DESLIVE is a cross-platform life-simulation game prototype built with Godot 4 and GDScript. This repository contains the first playable MVP foundation.
+
+## MVP gameplay
+- Explore a small 3D neighbourhood in third-person view.
+- Walk, run and interact with locations.
+- Work to earn money, study to improve skills, rest to restore energy.
+- Manage energy, health, knowledge, money and day progression.
+- Save and load progress locally.
+- Responsive HUD with keyboard and touch-friendly controls.
+
+## Controls
+- **WASD / ZQSD / Arrow keys:** move
+- **Shift:** run
+- **E:** interact with the nearest activity
+- **F5:** save
+- **F9:** load
+
+## Run
+1. Install Godot 4.3 or newer.
+2. Import this repository's `project.godot`.
+3. Press F6/F5 or run the project.
+
+## Project structure
+- `scenes/`: game scenes
+- `scripts/`: gameplay, player, world and UI logic
+- `docs/`: design and technical notes
+- `tests/`: manual MVP acceptance checklist
+
+## Current scope
+This is a playable vertical-slice foundation, not a finished commercial game. Online multiplayer, cloud saves, full character creator, production art/audio, localization QA, store packaging and device certification are future milestones.
+
+## Target platforms
+Windows, Linux, macOS, Android and iOS through Godot export templates. iOS builds require macOS and Xcode.
+
+## License
+All rights reserved unless a license is added by the project owner.
